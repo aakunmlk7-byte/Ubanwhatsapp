@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WA Unban Center</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#080808;
+      color:white;
+    }
+    .app{
+      max-width:430px;
+      min-height:100vh;
+      margin:auto;
+      padding:22px;
+      background:linear-gradient(160deg,#101010,#061b12);
+    }
+    .logo{
+      width:75px;
+      height:75px;
+      margin:25px auto 15px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#20d66b;
+      font-size:35px;
+      box-shadow:0 0 30px #20d66b;
+    }
+    h1{text-align:center;margin:8px 0}
+    .sub{
+      text-align:center;
+      color:#aaa;
+      font-size:14px;
+      margin-bottom:25px;
+    }
+    .card{
+      background:#111;
+      border:1px solid #252525;
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:15px;
+    }
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#bbb;
+      font-size:13px;
+    }
+    input{
+      width:100%;
+      padding:14px;
+      border:1px solid #333;
+      border-radius:10px;
+      background:#191919;
+      color:white;
+      outline:none;
+    }
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:12px;
+      border:0;
+      border-radius:10px;
+      background:#20d66b;
+      color:#001b0b;
+      font-weight:bold;
+      font-size:15px;
+      cursor:pointer;
+    }
+    .secondary{
+      background:#202020;
+      color:white;
+    }
+    .status{
+      display:none;
+      margin-top:15px;
+      padding:13px;
+      border-radius:10px;
+      background:#172019;
+      color:#b9ffd0;
+      font-size:13px;
+    }
+    .warning{
+      font-size:12px;
+      line-height:1.6;
+      color:#999;
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="logo">✓</div>
+
+  <h1>WA UNBAN CENTER</h1>
+  <div class="sub">
+    Pusat bantuan pemulihan akun WhatsApp
+  </div>
+
+  <div class="card">
+    <label>Nomor WhatsApp</label>
+    <input
+      id="nomor"
+      type="tel"
+      placeholder="Contoh: 628xxxxxxxxxx"
+    >
+
+    <button onclick="cekAkun()">
+      CEK STATUS
+    </button>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h3>🔐 Akun Terblokir?</h3>
+    <p class="warning">
+      Jika akun WhatsApp kamu diblokir, gunakan jalur banding
+      resmi WhatsApp. Hindari aplikasi atau layanan yang
+      menjanjikan bypass blokir.
+    </p>
+
+    <button onclick="banding()">
+      AJUKAN BANDING
+    </button>
+
+    <button class="secondary" onclick="panduan()">
+      LIHAT PANDUAN
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>📌 Tips Pemulihan</h3>
+    <p class="warning">
+      • Gunakan aplikasi WhatsApp resmi.<br>
+      • Pastikan nomor masih aktif.<br>
+      • Jangan menggunakan aplikasi modifikasi.<br>
+      • Jangan melakukan spam atau aktivitas otomatis.<br>
+      • Ikuti instruksi yang diberikan WhatsApp.
+    </p>
+  </div>
+
+</div>
+
+<script>
+function cekAkun(){
+  const nomor = document.getElementById("nomor").value.trim();
+  const status = document.getElementById("status");
+
+  if(!nomor){
+    alert("Masukkan nomor WhatsApp terlebih dahulu.");
+    return;
+  }
+
+  status.style.display = "block";
+  status.innerHTML =
+    "ℹ️ Pemeriksaan lokal selesai. Status blokir akun " +
+    "tidak dapat dipastikan oleh halaman HTML ini.";
+}
+
+function banding(){
+  window.location.href =
+    "https://www.whatsapp.com/contact/";
+}
+
+function panduan(){
+  alert(
+    "Gunakan WhatsApp resmi dan ikuti proses banding " +
+    "yang tersedia pada aplikasi atau situs resmi WhatsApp."
+  );
+}
+</script>
+
+</body>
+</html>
